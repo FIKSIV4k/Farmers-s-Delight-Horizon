@@ -74,8 +74,8 @@ recipes:
         chance: 1.0
   pumpkin_pie_to_slices:
     input:
-      type: IA
-      id: minecraft:pumpkin_pie
+      type: VANILLA
+      material: PUMPKIN_PIE
     outputs:
       - item: {type: IA, id: farmersdelight:pumpkin_pie_slice}
         min: 4
