@@ -62,7 +62,11 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
+        if (!getDataFolder().exists() && !getDataFolder().mkdirs()) {
+            getLogger().severe("Не удалось создать папку данных HorizonDelight.");
+            Bukkit.getPluginManager().disablePlugin(this);
+            return;
+        }
         this.craftEngine = Bukkit.getPluginManager().getPlugin(CRAFT_ENGINE);
         if (craftEngine == null || !craftEngine.isEnabled()) {
             getLogger().severe("CraftEngine не загружен — HorizonDelight отключён.");
