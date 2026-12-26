@@ -1,0 +1,15 @@
+name: SliceBoard
+version: '2.0.0-ce1'
+main: dev.moonaticks.sliceboard.SliceBoardPlugin
+api-version: '1.21'
+depend:
+  - SliceBoardBridge
+permissions:
+  slice.reload:
+    description: Разрешает перезагрузку SliceBoard
+    default: op
+commands:
+  slice:
+    description: Команды разделочной доски
+    usage: /slice reload
+    permission: slice.reload
