@@ -1,5 +1,5 @@
 name: SliceBoard
-version: '2.0.0-ce1'
+version: '2.0.2-ce3'
 main: dev.moonaticks.sliceboard.SliceBoardPlugin
 api-version: '1.21'
 depend:
