@@ -1,44 +1,34 @@
-# SliceBoard CraftEngine Bridge
+# SliceBoard CraftEngine Bridge 1.1.0
 
-Адаптер для SliceBoard 2.0.0 и CraftEngine 26.8.1 на Paper/Purpur 26.2.
+Адаптер для **CraftEngine 26.12.1 + Purpur 26.2**.
 
-## Для чего нужен мост
+## Почему это Paper plugin
 
-Оригинальный SliceBoard 2.0.0 жёстко зависит от ItemsAdder и вызывает его API при обработке мебели и кастомных предметов. Мост заменяет только требуемую SliceBoard поверхность API:
+CraftEngine 26.12.1 устанавливается как Paper plugin и описывает зависимости в `paper-plugin.yml`. Поэтому мост также использует `paper-plugin.yml` и объявляет CraftEngine в `dependencies.server` с `join-classpath: true`. Не заменяйте его на старый `plugin.yml` с `depend: CraftEngine`.
 
-- CustomStack.byItemStack(...) и getInstance(...) перенаправляются на CraftEngineItems;
-- события мебели CraftEngine преобразуются в события, которые ожидает SliceBoard;
-- взаимодействия с мебелью обрабатываются только для основной руки, чтобы не выполнить нарезку дважды.
+## Что делает мост
 
-Плагин не требует установленного ItemsAdder. Пакеты dev.lone.itemsadder.api внутри JAR — только небольшой слой совместимости, не сам ItemsAdder.
+- Подписывается на CraftEngine `CustomBlockInteractEvent` и `CustomBlockBreakEvent`.
+- Обрабатывает именно `farmersdelight:cutting_board`, потому что в пакете Farmer's Delight это custom block, а не furniture.
+- Обрабатывает только `RIGHT_CLICK` главной рукой; разрушение не провоцирует повторную нарезку.
+- Создаёт невидимый ItemDisplay-якорь с PDC для совместимости со старой моделью SliceBoard, находит его локально около доски и удаляет после разрушения.
+- Вызывает совместимые события SliceBoard через classloader самого SliceBoard.
 
 ## Сборка
 
-Требуется JDK 21+ и Maven.
+Требуется JDK 25 и Maven:
 
-    mvn --batch-mode clean package
+    mvn --batch-mode clean verify
 
-Результат: target/SliceBoardBridge-1.0.0.jar.
+Результат: `target/SliceBoardBridge-1.1.0.jar`.
 
-## Установка
+## API CraftEngine 26.12.1
 
-1. Установить CraftEngine 26.8.1.
-2. Установить SliceBoardBridge-1.0.0.jar.
-3. Установить патченный SliceBoard-2.0.0-CraftEngine.jar, у которого в plugin.yml зависимость SliceBoardBridge.
-4. Убедиться, что ID доски и ножей в конфиге SliceBoard совпадают с ID в наборе Farmer's Delight.
+Используются реальные API-сигнатуры, проверенные по предоставленному JAR:
+- `CustomBlockInteractEvent.action()/hand()/bukkitBlock()/customBlock()/player()`
+- `CustomBlockBreakEvent.player()/bukkitBlock()/customBlock()`
+- `BukkitServerPlayer.platformPlayer()`
+- `BlockDefinition.id()`
+- `Key.asString()`
 
-Порядок загрузки: CraftEngine → SliceBoardBridge → SliceBoard.
-
-## Проверенные API CraftEngine 26.8.1
-
-Используются публичные классы и методы:
-
-- CraftEngineItems.getCustomItemId(ItemStack)
-- CraftEngineItems.byId(String)
-- BukkitItemDefinition.buildBukkitItem()
-- FurnitureInteractEvent.player()/hand()/furniture()
-- FurnitureBreakEvent.player()/furniture()
-- BukkitFurniture.id()/getBukkitEntity()
-- Key.asString()
-
-Проверка API выполнялась по предоставленному пользователем JAR CraftEngine 26.8.1. Живой запуск на Purpur пока не подтверждён; проверять на резервной копии сервера.
+Тест на запущенном сервере Purpur в CI невозможен; обязательно проверяйте на копии сервера.
