@@ -13,7 +13,7 @@ public final class FurnitureBreakEvent extends PlayerEvent implements Cancellabl
     private final Entity bukkitEntity;
     private boolean cancelled;
 
-    public FurnitureInteractEvent(String namespacedID, Player player, Entity bukkitEntity) {
+    public FurnitureBreakEvent(String namespacedID, Player player, Entity bukkitEntity) {
         super(player);
         this.namespacedID = namespacedID;
         this.bukkitEntity = bukkitEntity;
