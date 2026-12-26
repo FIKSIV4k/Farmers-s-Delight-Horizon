@@ -5,6 +5,7 @@ on:
     paths:
       - 'craftengine-bridge/**'
       - 'sliceboard-compat/**'
+      - 'horizon-delight/**'
       - '.github/workflows/build-sliceboard-bridge.yml'
   pull_request:
     paths:
@@ -33,6 +34,9 @@ jobs:
       - name: Build SliceBoard compatibility API
         working-directory: sliceboard-compat
         run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Build HorizonDelight cooking add-on
+        working-directory: horizon-delight
+        run: mvn --batch-mode --no-transfer-progress clean verify
       - name: Upload adapter JARs
         uses: actions/upload-artifact@v4
         with:
@@ -40,5 +44,6 @@ jobs:
           path: |
             craftengine-bridge/target/SliceBoardBridge-1.1.0.jar
             sliceboard-compat/target/SliceBoardCompat-1.0.0.jar
+            horizon-delight/target/HorizonDelight-1.0.0.jar
           if-no-files-found: error
           retention-days: 30
