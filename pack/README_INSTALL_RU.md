@@ -8,7 +8,7 @@
 
 `plugins/CraftEngine/resources/farmers_delight_paperized/`
 
-Внутри находятся `pack.yml`, `configuration/`, `resourcepack/` и `script/`.
+Внутри находятся `pack.yml`, `configuration/`, `resourcepack/` и `script/`. В `pack.yml` задано `enable: true`.
 
 После копирования выполните `/ce reload all` в консоли. CraftEngine должен загрузить конфигурации, сгенерировать модели и resource pack, провалидировать его, упаковать и отправить игрокам в соответствии с pack workflow.
 
