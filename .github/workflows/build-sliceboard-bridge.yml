@@ -11,6 +11,7 @@ on:
     paths:
       - 'craftengine-bridge/**'
       - 'sliceboard-compat/**'
+      - 'horizon-delight/**'
       - '.github/workflows/build-sliceboard-bridge.yml'
 
 permissions:
