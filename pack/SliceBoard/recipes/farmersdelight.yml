@@ -1,0 +1,101 @@
+# SliceBoard recipes for Farmer's Delight Paperized / CraftEngine 26.12.1
+recipes:
+  cabbage_to_leaves:
+    input:
+      type: IA
+      id: farmersdelight:cabbage
+    outputs:
+      - item: {type: IA, id: farmersdelight:cabbage_leaf}
+        min: 2
+        max: 2
+        chance: 1.0
+  beef_to_mince:
+    input:
+      type: VANILLA
+      material: BEEF
+    outputs:
+      - item: {type: IA, id: farmersdelight:minced_beef}
+        min: 1
+        max: 1
+        chance: 1.0
+  chicken_to_cuts:
+    input:
+      type: VANILLA
+      material: CHICKEN
+    outputs:
+      - item: {type: IA, id: farmersdelight:chicken_cuts}
+        min: 2
+        max: 2
+        chance: 1.0
+  mutton_to_chops:
+    input:
+      type: VANILLA
+      material: MUTTON
+    outputs:
+      - item: {type: IA, id: farmersdelight:mutton_chops}
+        min: 2
+        max: 2
+        chance: 1.0
+  pork_to_bacon:
+    input:
+      type: VANILLA
+      material: PORKCHOP
+    outputs:
+      - item: {type: IA, id: farmersdelight:bacon}
+        min: 2
+        max: 2
+        chance: 1.0
+  cod_to_slices:
+    input:
+      type: VANILLA
+      material: COD
+    outputs:
+      - item: {type: IA, id: farmersdelight:cod_slice}
+        min: 2
+        max: 2
+        chance: 1.0
+  salmon_to_slices:
+    input:
+      type: VANILLA
+      material: SALMON
+    outputs:
+      - item: {type: IA, id: farmersdelight:salmon_slice}
+        min: 2
+        max: 2
+        chance: 1.0
+  pumpkin_to_slices:
+    input:
+      type: VANILLA
+      material: PUMPKIN
+    outputs:
+      - item: {type: IA, id: farmersdelight:pumpkin_slice}
+        min: 4
+        max: 4
+        chance: 1.0
+  pumpkin_pie_to_slices:
+    input:
+      type: IA
+      id: minecraft:pumpkin_pie
+    outputs:
+      - item: {type: IA, id: farmersdelight:pumpkin_pie_slice}
+        min: 4
+        max: 4
+        chance: 1.0
+  apple_pie_to_slices:
+    input:
+      type: IA
+      id: farmersdelight:apple_pie
+    outputs:
+      - item: {type: IA, id: farmersdelight:apple_pie_slice}
+        min: 4
+        max: 4
+        chance: 1.0
+  chocolate_pie_to_slices:
+    input:
+      type: IA
+      id: farmersdelight:chocolate_pie
+    outputs:
+      - item: {type: IA, id: farmersdelight:chocolate_pie_slice}
+        min: 4
+        max: 4
+        chance: 1.0
