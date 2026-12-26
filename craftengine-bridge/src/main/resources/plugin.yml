@@ -1,0 +1,7 @@
+name: SliceBoardBridge
+version: '1.0.0'
+main: dev.horizon.sliceboardbridge.BridgePlugin
+api-version: '1.21'
+depend:
+  - CraftEngine
+description: Русский мост совместимости SliceBoard с CraftEngine
