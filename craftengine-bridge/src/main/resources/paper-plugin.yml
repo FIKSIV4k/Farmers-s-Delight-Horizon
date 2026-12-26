@@ -1,0 +1,10 @@
+name: SliceBoardBridge
+version: '1.1.0'
+main: dev.horizon.sliceboardbridge.BridgePlugin
+api-version: '1.21'
+dependencies:
+  server:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: true
