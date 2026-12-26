@@ -1,0 +1,23 @@
+# SliceBoard: разделочная доска Farmer's Delight на CraftEngine
+debug: false
+
+boards:
+  # Мебель CraftEngine. Старое имя параметра оставлено ради совместимости SliceBoard 2.0.0.
+  ia_furniture_ids:
+    - "farmersdelight:cutting_board"
+
+defaults:
+  tools:
+    - type: IA
+      id: farmersdelight:iron_knife
+    - type: IA
+      id: farmersdelight:golden_knife
+    - type: IA
+      id: farmersdelight:diamond_knife
+    - type: IA
+      id: farmersdelight:netherite_knife
+
+visual:
+  item_display:
+    scale: 0.75
+    y_offset: -0.425

@@ -1,0 +1,50 @@
+name: Build SliceBoard CraftEngine adapters
+
+on:
+  push:
+    paths:
+      - 'craftengine-bridge/**'
+      - 'sliceboard-compat/**'
+      - 'horizon-delight/**'
+      - '.github/workflows/build-sliceboard-bridge.yml'
+  pull_request:
+    paths:
+      - 'craftengine-bridge/**'
+      - 'sliceboard-compat/**'
+      - 'horizon-delight/**'
+      - '.github/workflows/build-sliceboard-bridge.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build CraftEngine bridge
+        working-directory: craftengine-bridge
+        run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Build SliceBoard compatibility API
+        working-directory: sliceboard-compat
+        run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Build HorizonDelight cooking add-on
+        working-directory: horizon-delight
+        run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Upload adapter JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: SliceBoard-CraftEngine-Purpur-26.2
+          path: |
+            craftengine-bridge/target/SliceBoardBridge-1.1.0.jar
+            sliceboard-compat/target/SliceBoardCompat-1.0.0.jar
+            horizon-delight/target/HorizonDelight-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 30

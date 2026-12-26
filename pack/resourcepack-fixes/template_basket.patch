@@ -1,0 +1,5 @@
+--- a/resourcepack/assets/minecraft/models/block/custom/template_basket.json
++++ b/resourcepack/assets/minecraft/models/block/custom/template_basket.json
+@@
+-    "particle": "bottom"
++    "particle": "#bottom"

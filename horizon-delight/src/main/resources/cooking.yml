@@ -1,0 +1,115 @@
+# Рецепты приготовления в кастрюле HorizonDelight.
+# CUSTOM — предмет CraftEngine; VANILLA — обычный материал Minecraft.
+recipes:
+  vegetable_soup:
+    result: farmersdelight:vegetable_soup
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:cabbage_leaf}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: VANILLA, material: CARROT}
+      - {type: VANILLA, material: BOWL}
+
+  beef_stew:
+    result: farmersdelight:beef_stew
+    ingredients:
+      - {type: VANILLA, material: BEEF}
+      - {type: VANILLA, material: POTATO}
+      - {type: VANILLA, material: CARROT, amount: 2}
+      - {type: VANILLA, material: BOWL}
+
+  beef_stew_from_mince:
+    result: farmersdelight:beef_stew
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:minced_beef}
+      - {type: VANILLA, material: POTATO}
+      - {type: VANILLA, material: CARROT, amount: 2}
+      - {type: VANILLA, material: BOWL}
+
+  chicken_soup:
+    result: farmersdelight:chicken_soup
+    ingredients:
+      - {type: VANILLA, material: CARROT}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: CUSTOM, id: farmersdelight:cabbage}
+      - {type: VANILLA, material: CHICKEN}
+      - {type: VANILLA, material: BOWL}
+
+  chicken_soup_cuts:
+    result: farmersdelight:chicken_soup
+    ingredients:
+      - {type: VANILLA, material: CARROT}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: CUSTOM, id: farmersdelight:cabbage_leaf}
+      - {type: CUSTOM, id: farmersdelight:chicken_cuts}
+      - {type: VANILLA, material: BOWL}
+
+  fish_stew_cod:
+    result: farmersdelight:fish_stew
+    ingredients:
+      - {type: VANILLA, material: COD}
+      - {type: CUSTOM, id: farmersdelight:tomato_sauce}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: VANILLA, material: BOWL}
+
+  fish_stew_salmon:
+    result: farmersdelight:fish_stew
+    ingredients:
+      - {type: VANILLA, material: SALMON}
+      - {type: CUSTOM, id: farmersdelight:tomato_sauce}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: VANILLA, material: BOWL}
+
+  fried_rice:
+    result: farmersdelight:fried_rice
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:cooked_rice}
+      - {type: VANILLA, material: CARROT}
+      - {type: VANILLA, material: EGG}
+      - {type: CUSTOM, id: farmersdelight:onion}
+
+  mushroom_rice:
+    result: farmersdelight:mushroom_rice
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:cooked_rice}
+      - {type: VANILLA, material: BROWN_MUSHROOM}
+      - {type: VANILLA, material: RED_MUSHROOM}
+
+  ratatouille:
+    result: farmersdelight:ratatouille
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:tomato}
+      - {type: CUSTOM, id: farmersdelight:onion}
+      - {type: VANILLA, material: POTATO}
+      - {type: VANILLA, material: CARROT}
+      - {type: VANILLA, material: BEETROOT}
+      - {type: VANILLA, material: BOWL}
+
+  noodle_soup:
+    result: farmersdelight:noodle_soup
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:raw_pasta}
+      - {type: VANILLA, material: DRIED_KELP}
+      - {type: VANILLA, material: PORKCHOP}
+      - {type: VANILLA, material: BROWN_MUSHROOM}
+      - {type: VANILLA, material: BOWL}
+      - {type: VANILLA, material: EGG}
+
+  vegetable_noodles:
+    result: farmersdelight:vegetable_noodles
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:raw_pasta}
+      - {type: VANILLA, material: CARROT}
+      - {type: VANILLA, material: BEETROOT}
+      - {type: CUSTOM, id: farmersdelight:cabbage_leaf}
+      - {type: VANILLA, material: BROWN_MUSHROOM}
+      - {type: VANILLA, material: BOWL}
+
+  pasta_with_meatballs:
+    result: farmersdelight:pasta_with_meatballs
+    ingredients:
+      - {type: CUSTOM, id: farmersdelight:raw_pasta}
+      - {type: CUSTOM, id: farmersdelight:minced_beef}
+      - {type: CUSTOM, id: farmersdelight:tomato}
+      - {type: VANILLA, material: BEEF}
+      - {type: VANILLA, material: BOWL}
+      - {type: CUSTOM, id: farmersdelight:tomato_sauce}

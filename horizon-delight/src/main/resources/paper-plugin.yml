@@ -1,0 +1,11 @@
+name: HorizonDelight
+version: '1.0.0'
+main: dev.horizon.delight.HorizonDelightPlugin
+api-version: '1.21'
+description: Русская система приготовления блюд Farmer's Delight для CraftEngine 26.12.1
+dependencies:
+  server:
+    CraftEngine:
+      load: BEFORE
+      required: true
+      join-classpath: true
