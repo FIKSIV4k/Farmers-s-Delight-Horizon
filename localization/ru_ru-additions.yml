@@ -1,0 +1,19 @@
+# Переводы недостающих ключей из en_us.yml Farmer's Delight Paperized.
+# Эти значения уже объединены в ru_ru.yml в готовом ZIP-пакете.
+lang#items:
+  ru_ru:
+    item.farmersdelight.sandy_shrub: Песчаный кустарник
+    item.farmersdelight.acacia_cabinet: Акациевая кладовая
+    item.farmersdelight.bamboo_cabinet: Бамбуковая кладовая
+    item.farmersdelight.birch_cabinet: Берёзовая кладовая
+    item.farmersdelight.cherry_cabinet: Вишнёвая кладовая
+    item.farmersdelight.crimson_cabinet: Багровая кладовая
+    item.farmersdelight.dark_oak_cabinet: Кладовая из тёмного дуба
+    item.farmersdelight.jungle_cabinet: Кладовая из тропического дерева
+    item.farmersdelight.mangrove_cabinet: Мангровая кладовая
+    item.farmersdelight.oak_cabinet: Дубовая кладовая
+    item.farmersdelight.spruce_cabinet: Еловая кладовая
+    item.farmersdelight.warped_cabinet: Искажённая кладовая
+lang#blocks:
+  ru_ru:
+    block_name:farmersdelight:sandy_shrub: Песчаный кустарник
