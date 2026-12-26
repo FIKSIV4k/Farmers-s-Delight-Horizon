@@ -133,6 +133,22 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
         }
     }
 
+    private void sendCookingGuide(Player player) {
+        player.sendMessage(ChatColor.GOLD + "✦ Рецепты кулинарного котла ✦");
+        player.sendMessage(ChatColor.YELLOW + "Положи точный набор ингредиентов в свободные ячейки и нажми «Приготовить».");
+        player.sendMessage(ChatColor.GRAY + "Суп из овощей: лист капусты + лук + морковь + миска.");
+        player.sendMessage(ChatColor.GRAY + "Тушёная говядина: говядина + картофель + 2 моркови + миска.");
+        player.sendMessage(ChatColor.GRAY + "Куриный суп: морковь + лук + капуста + курица + миска.");
+        player.sendMessage(ChatColor.GRAY + "Рыбное рагу: треска или лосось + томатный соус + лук + миска.");
+        player.sendMessage(ChatColor.GRAY + "Жареный рис: варёный рис + морковь + яйцо + лук.");
+        player.sendMessage(ChatColor.GRAY + "Рис с грибами: варёный рис + коричневый + красный гриб.");
+        player.sendMessage(ChatColor.GRAY + "Рататуй: помидор + лук + картофель + морковь + свёкла + миска.");
+        player.sendMessage(ChatColor.GRAY + "Лапша: сырая паста + сушёная ламинария + свинина + гриб + яйцо + миска.");
+        player.sendMessage(ChatColor.GRAY + "Овощная лапша: сырая паста + морковь + свёкла + лист капусты + гриб + миска.");
+        player.sendMessage(ChatColor.GRAY + "Паста с фрикадельками: сырая паста + фарш + помидор + говядина + томатный соус + миска.");
+        player.sendMessage(ChatColor.DARK_GRAY + "Приготовление занимает 4 секунды. Пустая миска возвращается.");
+    }
+
     private void openCookingMenu(Player player, Location station) {
         PotHolder holder = new PotHolder(station.clone());
         Inventory inventory = Bukkit.createInventory(
@@ -188,7 +204,15 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
                 return;
             }
 
-            if (rawSlot == HELP_SLOT || !isInputSlot(rawSlot) || holder.cooking) {
+            if (rawSlot == HELP_SLOT) {
+                event.setCancelled(true);
+                if (event.getWhoClicked() instanceof Player player) {
+                    sendCookingGuide(player);
+                }
+                return;
+            }
+
+            if (!isInputSlot(rawSlot) || holder.cooking) {
                 event.setCancelled(true);
             }
             return;
@@ -277,10 +301,25 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
 
         CookingRecipe recipe = findMatchingRecipe(inventory);
         if (recipe == null) {
-            player.sendMessage(ChatColor.RED + "Рецепт не найден. Проверь ингредиенты в книге подсказок.");
+            player.sendMessage(ChatColor.RED + "Рецепт не найден. Нажми на книгу для списка блюд.");
             player.playSound(holder.station, Sound.BLOCK_NOTE_BLOCK_BASS, 0.7f, 0.7f);
             return;
         }
+
+        // Resolve the result before consuming anything. A missing CraftEngine item must
+        // never destroy the player's ingredients.
+        ItemStack preparedResult = createCraftEngineItem(recipe.result);
+        if (preparedResult == null) {
+            player.sendMessage(ChatColor.RED + "Не найден результат " + recipe.result
+                    + ". Проверь загрузку Farmer's Delight в CraftEngine.");
+            return;
+        }
+
+        int bowlRemainders = recipe.ingredients.stream()
+                .filter(ingredient -> ingredient.type.equals("VANILLA")
+                        && ingredient.id.equalsIgnoreCase("BOWL"))
+                .mapToInt(ingredient -> ingredient.amount)
+                .sum();
 
         consumeRecipeIngredients(inventory, recipe);
         holder.cooking = true;
@@ -293,19 +332,12 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
         player.playSound(holder.station, Sound.BLOCK_BREWING_STAND_BREW, 0.8f, 1.0f);
 
         Bukkit.getScheduler().runTaskLater(this, () -> {
-            ItemStack result = createCraftEngineItem(recipe.result);
             holder.cooking = false;
+            deliver(player, holder.station, preparedResult);
 
-            if (result == null) {
-                player.sendMessage(ChatColor.RED + "Не удалось создать результат " + recipe.result
-                        + ". Проверь, что ресурс Farmer's Delight загружен.");
-                if (player.isOnline() && player.getOpenInventory().getTopInventory() == inventory) {
-                    inventory.setItem(COOK_SLOT, named(Material.CAULDRON, ChatColor.GREEN + "Приготовить"));
-                }
-                return;
+            if (bowlRemainders > 0) {
+                deliver(player, holder.station, new ItemStack(Material.BOWL, bowlRemainders));
             }
-
-            deliver(player, holder.station, result);
             if (player.isOnline()) {
                 player.sendMessage(ChatColor.GOLD + "Готово! " + recipe.result);
                 player.playSound(holder.station, Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.4f);
@@ -435,7 +467,8 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
 
             List<Ingredient> ingredients = new ArrayList<>();
             for (Map<?, ?> raw : rawIngredients) {
-                String type = String.valueOf(raw.getOrDefault("type", "VANILLA")).toUpperCase(Locale.ROOT);
+                Object typeValue = raw.containsKey("type") ? raw.get("type") : "VANILLA";
+                String type = String.valueOf(typeValue).toUpperCase(Locale.ROOT);
                 int amount = raw.get("amount") instanceof Number number ? number.intValue() : 1;
 
                 if ("CUSTOM".equals(type)) {
@@ -446,7 +479,6 @@ public final class HorizonDelightPlugin extends JavaPlugin implements Listener {
                     ingredients.add(new Ingredient("CUSTOM", id, amount));
                 } else {
                     String material = String.valueOf(raw.get("material"));
-                    Material.matchMaterial(material);
                     Material parsed = Material.matchMaterial(material);
                     if (parsed == null || parsed.isAir() || amount <= 0) {
                         throw new IllegalArgumentException("Некорректный VANILLA-ингредиент в " + recipeId + ": " + material);
